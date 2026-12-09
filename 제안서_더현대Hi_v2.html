@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임직원 AI 실무 교육 제안서 v2 — 더현대Hi</title>
+<!--
+  ───────────────────────────────────────────────────────────
+  제안서 템플릿 v2 · 웜 베이지 에디토리얼 스타일 (1920×1080 · 인쇄 → PDF)
+  다음 제안서에서 바꿀 것:
+    1) :root 의 --brand 한 줄 (고객사 research/site.md 브랜드 색 · 버튼 · 숫자 · 강조)
+    2) 고객사 이름 · 로고 · 고객사 이해 장 (research/site.md 에서만)
+    3) 요청 · 판단 · 과정안 (기획안.md 에서)
+    4) 금액 · 계좌 · 조건 (asset/회사정보_및_운영정책.md 에서만)
+    5) 이미지 (assets/ai_*.jpg · gen_images.py · style.md v2)
+  [확인 필요] 는 .tbd 로 표시 — 값이 정해지면 운영정책 파일부터 고친 뒤 여기 반영
+  ───────────────────────────────────────────────────────────
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    /* 브랜드 색 — research/site.md 4장 '검정 (로고 · 주 버튼)' #000000. 고객사가 바뀌면 이 한 줄만 교체 */
+    --brand: #000000;
+  }
+  /* 바탕 · 선 · 글자는 v2 스타일의 웜 뉴트럴 (크림 #ECE8E1 · 카드 #F5F2ED · 선 #D6CFC4 · 글자 #2A2521) */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #CFC8BE; }
+  body {
+    font-family: "Pretendard", "Pretendard Variable", -apple-system, "Malgun Gothic", sans-serif;
+    color: #2A2521; -webkit-font-smoothing: antialiased; word-break: keep-all;
+  }
+
+  /* ── 화면 보기: 창 너비에 맞춰 축소 ── */
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 32px 0; }
+  .frame { width: calc(1920px * var(--s, 1)); height: calc(1080px * var(--s, 1)); box-shadow: 0 8px 36px rgba(60,45,30,.22); }
+  .slide {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    background: #ECE8E1; transform: scale(var(--s, 1)); transform-origin: 0 0;
+    padding: 100px 120px 120px;
+  }
+
+  /* ── 공통 ── */
+  .stitle { font-size: 66px; font-weight: 400; line-height: 1.06; letter-spacing: -0.025em; color: #2A2521; }
+  .stitle .l1::before { content: ""; display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: #2A2521; margin: 0 26px 14px 0; vertical-align: middle; }
+  .stitle .l1, .stitle .l2 { display: block; }
+  .stitle .l2 { padding-left: 150px; }
+  .small { font-size: 21px; line-height: 1.55; color: #6E655C; }
+  .counter { font-size: 92px; font-weight: 200; letter-spacing: -0.03em; color: #2A2521; line-height: 1; }
+  .counter small { font-size: 36px; color: #9A9086; }
+
+  .cta { display: inline-flex; align-items: center; gap: 8px; }
+  .cta span { background: var(--brand); color: #F5F2ED; border-radius: 999px; padding: 16px 30px; font-size: 22px; font-weight: 600; }
+  .cta i { width: 56px; height: 56px; border-radius: 50%; background: var(--brand); color: #F5F2ED; font-style: normal; font-size: 24px; display: grid; place-items: center; }
+  .cta.light span, .cta.light i { background: transparent; color: #2A2521; border: 1.5px solid #2A2521; }
+
+  .tbd { display: inline-block; padding: 1px 14px; border: 1.5px dashed #2A2521; border-radius: 999px; font-weight: 600; font-size: .86em; color: #2A2521; background: #F5F2ED; white-space: nowrap; }
+
+  .footer {
+    position: absolute; left: 120px; right: 120px; bottom: 40px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 40px;
+    font-size: 16px; line-height: 1.55; color: #8C8278; border-top: 1px solid #D6CFC4; padding-top: 14px;
+  }
+  .footer .src { max-width: 1450px; }
+  .footer .src b { color: #2A2521; font-weight: 600; }
+  .footer .pg { font-weight: 600; color: #2A2521; white-space: nowrap; letter-spacing: .04em; }
+
+  .stat { border: 1px solid #D6CFC4; border-radius: 14px; padding: 26px 28px 24px; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; background: rgba(245,242,237,.55); }
+  .stat .n { font-size: 84px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; color: var(--brand); }
+  .stat .n small { font-size: 30px; font-weight: 400; margin-left: 6px; color: #2A2521; }
+  .stat .t { font-size: 20px; line-height: 1.45; color: #6E655C; }
+
+  .lines { width: 100%; border-collapse: collapse; font-size: 26px; line-height: 1.5; }
+  .lines th, .lines td { text-align: left; vertical-align: top; padding: 20px 0; border-bottom: 1px solid #D6CFC4; }
+  .lines th { width: 230px; font-size: 20px; font-weight: 500; color: #8C8278; padding-top: 25px; }
+  .lines tr:first-child th, .lines tr:first-child td { border-top: 1px solid #D6CFC4; }
+
+  .ph { border-radius: 10px; background: center / cover no-repeat; }
+
+  /* ── 01 표지 ── */
+  .hero { padding: 0; background: #8E7563 center / cover no-repeat; }
+  .hero .nav { position: absolute; left: 70px; right: 70px; top: 50px; display: flex; justify-content: space-between; align-items: center; }
+  .chip { background: #F5F2ED; border-radius: 999px; padding: 12px 30px; display: flex; align-items: center; gap: 22px; }
+  .chip img.client { height: 38px; }
+  .chip img.weekends { height: 22px; }
+  .chip .x { color: #9A9086; font-size: 20px; }
+  .hero .menu { display: flex; gap: 40px; font-size: 20px; color: #F5F2ED; }
+  .hero .menu b { font-weight: 500; }
+  .hero .intro { position: absolute; left: 78px; top: 168px; width: 360px; font-size: 21px; line-height: 1.5; color: #F5F2ED; }
+  .wordmark { position: absolute; left: 60px; top: 235px; font-size: 330px; font-weight: 500; letter-spacing: -0.065em; line-height: 1; color: #F5F2ED; white-space: nowrap; }
+  .hero .copy { position: absolute; left: 860px; top: 575px; width: 960px; }
+  .hero .copy .ey { font-size: 24px; font-weight: 600; color: #3A2E26; letter-spacing: .02em; }
+  .hero .copy .ey::before { content: "• "; }
+  .hero .copy h1 { font-size: 50px; font-weight: 500; line-height: 1.22; letter-spacing: -0.02em; color: #3A2E26; margin-top: 12px; }
+  .hero .copy p { font-size: 23px; line-height: 1.5; color: #4A3D33; margin: 16px 0 22px; }
+  .hero .stats { position: absolute; left: 70px; right: 70px; bottom: 46px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .hero .stat { border-color: rgba(245,242,237,.55); background: rgba(245,242,237,.10); min-height: 140px; padding: 20px 26px; }
+  .hero .stat .n { font-size: 68px; }
+  .hero .stat .n, .hero .stat .n small, .hero .stat .t { color: #F5F2ED; }
+
+  /* ── 아코디언 (요청별 검토 · 준비사항) ── */
+  .acc { border-top: 1px solid #D6CFC4; }
+  .acc .row { display: grid; grid-template-columns: 70px 1fr 200px 50px; align-items: start; gap: 20px; padding: 22px 0; border-bottom: 1px solid #D6CFC4; }
+  .acc .no { font-size: 22px; color: #9A9086; padding-top: 4px; }
+  .acc .q { font-size: 28px; font-weight: 600; }
+  .acc .a { font-size: 22px; line-height: 1.55; color: #5E554C; margin-top: 8px; font-weight: 400; }
+  .acc .ic { font-size: 30px; font-weight: 300; text-align: right; color: #2A2521; }
+  .tag { display: inline-block; text-align: center; min-width: 150px; padding: 8px 18px; border-radius: 999px; font-size: 19px; font-weight: 600; border: 1.5px solid var(--brand); }
+  .tag.ok { background: var(--brand); color: #F5F2ED; }
+  .tag.lim { color: #2A2521; background: transparent; }
+  .tag.hard { color: #2A2521; background: #F5F2ED; border-style: dashed; }
+
+  /* ── 과정 카드 ── */
+  .svc { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 18px; margin-top: 60px; }
+  .svc .c { position: relative; height: 640px; border: 1px solid #D6CFC4; border-radius: 12px; padding: 24px 26px; display: flex; flex-direction: column; overflow: hidden; background: #F0ECE6; }
+  .svc .c .lab { font-size: 17px; color: #8C8278; }
+  .svc .c .hrs { font-size: 36px; font-weight: 400; border-bottom: 1px solid #D6CFC4; padding: 4px 0 16px; letter-spacing: -0.01em; }
+  .svc .c .desc { font-size: 20px; line-height: 1.55; color: #5E554C; margin-top: 18px; }
+  .svc .c .name { margin-top: auto; font-size: 34px; font-weight: 500; line-height: 1.18; letter-spacing: -0.01em; }
+  .svc .c.dark { background: #3B3029 center / cover no-repeat; border: none; color: #F5F2ED; }
+  .svc .c.dark::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,30,24,.72) 0%, rgba(40,30,24,.25) 45%, rgba(40,30,24,.82) 100%); }
+  .svc .c.dark > * { position: relative; }
+  .svc .c.dark .lab, .svc .c.dark .desc { color: #E6DED4; }
+  .svc .c.dark .hrs { border-color: rgba(245,242,237,.4); }
+  .svc .badge { position: absolute; top: 22px; right: 22px; z-index: 1; font-size: 16px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #F5F2ED; color: #2A2521; }
+
+  /* ── 시간표 ── */
+  .tt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 50px; }
+  .tt2 h3 { font-size: 30px; font-weight: 500; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: baseline; }
+  .tt2 h3 small { font-size: 19px; color: #8C8278; font-weight: 400; }
+  .tt { width: 100%; border-collapse: collapse; font-size: 21px; line-height: 1.45; }
+  .tt td { padding: 14px 0; border-bottom: 1px solid #D6CFC4; vertical-align: top; }
+  .tt tr:first-child td { border-top: 1px solid #D6CFC4; }
+  .tt td.t { width: 170px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .tt td.k { width: 120px; color: #8C8278; font-size: 18px; padding-top: 16px; white-space: nowrap; }
+  .tt td .r { color: #9A9086; margin-left: 6px; }
+  .tt tr.br td { color: #9A9086; font-size: 18px; padding: 9px 0; }
+
+  /* ── 진행 과정 ── */
+  .proc { display: grid; grid-template-columns: 560px 1fr; gap: 80px; margin-top: 56px; }
+  .steps { margin-top: 26px; }
+  .step { display: grid; grid-template-columns: 70px 1fr; padding: 15px 0; border-bottom: 1px solid #D6CFC4; }
+  .step:first-child { border-top: 1px solid #D6CFC4; }
+  .step .k { font-size: 22px; color: #9A9086; padding-top: 3px; }
+  .step b { font-size: 27px; font-weight: 600; display: block; }
+  .step span { font-size: 21px; line-height: 1.5; color: #5E554C; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; height: 700px; margin-top: -40px; }
+
+  /* ── 비용 ── */
+  .formula { margin-top: 56px; font-size: 44px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.35; }
+  .formula b { font-weight: 600; }
+  .cost { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 50px; }
+  .cost .stat { min-height: 300px; }
+  .cost .stat .lab { font-size: 26px; font-weight: 600; color: #2A2521; }
+  .cost .stat .v { font-size: 22px; line-height: 1.9; color: #5E554C; }
+
+  /* ── 조건 카드 ── */
+  .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 60px; }
+  .card { background: #F5F2ED; border-radius: 14px; padding: 38px 44px; }
+  .card h3 { font-size: 30px; font-weight: 500; margin-bottom: 20px; }
+
+  /* ── 강사 (후기 레이아웃) ── */
+  .quote { display: grid; grid-template-columns: 420px 1fr; gap: 80px; margin-top: 70px; align-items: start; }
+  .portrait { height: 500px; border-radius: 10px; background: #DCD4C8; display: grid; place-items: center; }
+  .quote blockquote { font-size: 34px; line-height: 1.5; letter-spacing: -0.01em; color: #2A2521; }
+  .quote ul { list-style: none; margin-top: 40px; border-top: 1px solid #D6CFC4; }
+  .quote li { font-size: 24px; padding: 18px 0; border-bottom: 1px solid #D6CFC4; display: grid; grid-template-columns: 220px 1fr; }
+  .quote li em { font-style: normal; color: #8C8278; font-size: 20px; padding-top: 3px; }
+
+  /* ── 마무리 ── */
+  .end { padding: 0; }
+  .end .top { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: #8E7563 center / cover no-repeat; padding: 100px 120px; }
+  .end .top .stitle { color: #F5F2ED; }
+  .end .top .stitle .l1::before { background: #F5F2ED; }
+  .end .top .small { color: #EFE7DD; max-width: 560px; margin-top: 210px; }
+  .form { position: absolute; right: 120px; top: 150px; width: 640px; display: grid; gap: 14px; }
+  .form .f { background: #F5F2ED; border-radius: 999px; padding: 16px 28px; font-size: 21px; display: grid; grid-template-columns: 130px 1fr; }
+  .form .f em { font-style: normal; color: #9A9086; }
+  .form .cta { margin-top: 14px; }
+  .end .bottom { position: absolute; left: 120px; right: 120px; top: 680px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; font-size: 19px; line-height: 1.7; }
+  .end .bottom b { display: block; font-size: 17px; font-weight: 500; color: #8C8278; margin-bottom: 4px; }
+  .end .bottom b::before { content: "• "; }
+  .end .giant { position: absolute; left: 100px; bottom: -64px; font-size: 300px; font-weight: 500; letter-spacing: -0.065em; line-height: 1; color: #2A2521; white-space: nowrap; }
+
+  /* ── 목차 사이드 패널 (화면 전용 · T 키 / 버튼으로 숨김) ── */
+  .toc {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 290px; z-index: 20;
+    background: #F5F2ED; border-right: 1px solid #D6CFC4; padding: 26px 18px 20px;
+    display: flex; flex-direction: column; transform: translateX(-100%); transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  body.toc-on .toc { transform: none; }
+  .toc-h { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 16px; border-bottom: 1px solid #D6CFC4; }
+  .toc-h b { font-size: 15px; font-weight: 600; letter-spacing: .08em; }
+  .toc-h b::before { content: "• "; }
+  .toc button { font: inherit; cursor: pointer; border: none; background: none; color: #2A2521; }
+  .toc-x { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #D6CFC4 !important; font-size: 18px !important; }
+  .toc-x:hover { background: #ECE8E1 !important; }
+  .toc ol { list-style: none; margin-top: 10px; overflow: auto; flex: 1; }
+  .toc li a {
+    display: grid; grid-template-columns: 34px 1fr; gap: 4px; padding: 10px 10px; border-radius: 10px;
+    font-size: 14.5px; line-height: 1.4; color: #5E554C; text-decoration: none; transition: background .2s, color .2s;
+  }
+  .toc li a span { color: #9A9086; font-variant-numeric: tabular-nums; }
+  .toc li a:hover { background: #ECE8E1; color: #2A2521; }
+  .toc li a.on { background: var(--brand); color: #F5F2ED; }
+  .toc li a.on span { color: #CFC6BB; }
+  .toc-hint { font-size: 12.5px; color: #9A9086; padding: 12px 8px 0; border-top: 1px solid #D6CFC4; line-height: 1.6; }
+  .toc-open {
+    position: fixed; left: 18px; bottom: 18px; z-index: 19; cursor: pointer;
+    font: 600 14px "Pretendard", sans-serif; color: #F5F2ED; background: var(--brand);
+    border: none; border-radius: 999px; padding: 11px 18px; box-shadow: 0 4px 16px rgba(40,30,20,.25);
+    transition: opacity .25s;
+  }
+  body.toc-on .toc-open { opacity: 0; pointer-events: none; }
+  body.toc-on .deck { padding-left: 290px; }
+  .deck { transition: padding-left .35s cubic-bezier(.2,.8,.2,1); }
+
+  /* ── 교육 프로세스 도식 (모션) ── */
+  .dia { position: relative; margin-top: 70px; }
+  .dsvg { width: 1680px; height: 330px; display: block; overflow: visible; }
+  .dsvg .track { fill: none; stroke: #D6CFC4; stroke-width: 3; }
+  .dsvg .draw  { fill: none; stroke: var(--brand); stroke-width: 3; stroke-dasharray: 1344; stroke-dashoffset: 1344; }
+  .dsvg .loop  { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-dasharray: 9 11; opacity: 0; }
+  .dsvg .node  { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.35); }
+  .dsvg .halo  { fill: none; stroke: var(--brand); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .dsvg .core  { fill: #F5F2ED; stroke: var(--brand); stroke-width: 2.5; }
+  .dsvg .num   { font: 600 26px "Pretendard", sans-serif; fill: #2A2521; text-anchor: middle; dominant-baseline: central; }
+  .dsvg .node.last .core { fill: var(--brand); }
+  .dsvg .node.last .num { fill: #F5F2ED; }
+  .dsvg .runner { fill: var(--brand); opacity: 0; }
+  .dsvg .runner-glow { fill: var(--brand); opacity: 0; }
+  .dcards { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: -8px; }
+  .dcard { padding: 0 22px; text-align: center; opacity: 0; transform: translateY(26px); }
+  .dcard .k { font-size: 16px; letter-spacing: .14em; color: #9A9086; }
+  .dcard b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; margin-top: 10px; }
+  .dcard p { font-size: 20px; line-height: 1.55; color: #5E554C; margin-top: 12px; }
+  .looplab {
+    position: absolute; left: 1344px; top: -6px; transform: translate(-50%, 8px); opacity: 0;
+    background: var(--brand); color: #F5F2ED; border-radius: 999px; padding: 9px 20px; font-size: 19px; font-weight: 600; white-space: nowrap;
+  }
+
+  .frame.play .dsvg .draw { animation: drawLine 2.2s cubic-bezier(.6,.05,.3,1) .2s forwards; }
+  .frame.play .dsvg .node { animation: popIn .7s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay: calc(.25s + var(--i) * .42s); }
+  .frame.play .dsvg .halo { animation: pulse 5s ease-out infinite; animation-delay: calc(2.6s + var(--i) * 1.25s); }
+  .frame.play .dcard { animation: rise .8s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(.45s + var(--i) * .42s); }
+  .frame.play .dsvg .loop { animation: fadeIn .6s ease 2.5s forwards, flow 1.2s linear 2.5s infinite; }
+  .frame.play .looplab { animation: rise2 .7s cubic-bezier(.3,1.5,.5,1) 2.8s forwards; }
+  .frame.play .dsvg .runner { animation: fadeIn .4s ease 2.6s forwards; }
+  .frame.play .dsvg .runner-glow { animation: glow 1.4s ease-in-out 2.6s infinite; }
+  @keyframes drawLine { to { stroke-dashoffset: 0; } }
+  @keyframes popIn { to { opacity: 1; transform: scale(1); } }
+  @keyframes pulse { 0% { opacity: .9; transform: scale(1); } 22% { opacity: 0; transform: scale(1.9); } 100% { opacity: 0; transform: scale(1.9); } }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes rise2 { to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes flow { to { stroke-dashoffset: -40; } }
+  @keyframes glow { 0%, 100% { opacity: .12; } 50% { opacity: .32; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame .dsvg .draw { stroke-dashoffset: 0; animation: none !important; }
+    .frame .dsvg .node { opacity: 1; transform: none; animation: none !important; }
+    .frame .dcard { opacity: 1; transform: none; animation: none !important; }
+    .frame .dsvg .loop, .frame .looplab { opacity: 1; transform: translate(-50%, 0); animation: none !important; }
+    .frame .dsvg .halo, .frame .dsvg .runner, .frame .dsvg .runner-glow { display: none; }
+  }
+
+  /* ── 인쇄 → PDF (1920×1080 한 장씩) ── */
+  @page { size: 1920px 1080px; margin: 0; }
+  @media print {
+    .toc, .toc-open { display: none !important; }
+    body.toc-on .deck { padding-left: 0; }
+    .dsvg .draw { stroke-dashoffset: 0 !important; animation: none !important; }
+    .dsvg .node { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .dcard { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .dsvg .loop { opacity: 1 !important; animation: none !important; }
+    .looplab { opacity: 1 !important; transform: translate(-50%, 0) !important; animation: none !important; }
+    .dsvg .halo, .dsvg .runner, .dsvg .runner-glow { display: none !important; }
+    html, body { background: #ECE8E1; }
+    .deck { display: block; padding: 0; gap: 0; }
+    .frame { width: 1920px; height: 1080px; box-shadow: none; break-after: page; page-break-after: always; }
+    .frame:last-child { break-after: auto; page-break-after: auto; }
+    .slide { transform: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<aside class="toc" id="toc" aria-label="목차">
+  <div class="toc-h"><b>목차</b><button class="toc-x" id="tocClose" title="목차 숨기기 (T)">×</button></div>
+  <ol id="tocList"></ol>
+  <p class="toc-hint">T 키로 목차 열기 · 닫기<br>인쇄 · PDF에는 나오지 않습니다</p>
+</aside>
+<button class="toc-open" id="tocOpen" title="목차 열기 (T)">☰ 목차</button>
+<main class="deck">
+
+<!-- 01 표지 ─────────────────────────────────── -->
+<div class="frame" data-title="표지"><section class="slide hero" style="background-image:url('assets/ai_hero_blur.jpg')">
+  <div class="nav">
+    <div class="chip">
+      <img class="client" src="assets/client_logo_hihi.svg" alt="더현대Hi">
+      <span class="x">×</span>
+      <img class="weekends" src="asset/logo_weekends_black.png" alt="Weekends">
+    </div>
+    <div class="menu"><b>요청 이해</b><b>과정안</b><b>비용</b><b>준비사항</b></div>
+  </div>
+  <div class="intro">더현대Hi · 현대백화점<br>영업 · 마케팅 · 경영지원 임직원을 위한<br>교육 제안 · 2026.12</div>
+  <div class="wordmark">ai at work</div>
+  <div class="copy">
+    <div class="ey">임직원 AI 실무 교육 제안서</div>
+    <h1>매일 쓰는 문서와 데이터로 배우는<br>1일 실습형 Claude 활용 과정</h1>
+    <p>메일 · 보고서 · 회의록부터 엑셀 정리까지, 부서별 가상 자료로 바로 실습합니다.</p>
+    <div class="cta"><span>제안 · 주식회사 위켄즈</span><i>→</i></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">20<small>명</small></div><div class="t">수강 인원 (약)</div></div>
+    <div class="stat"><div class="n">6<small>시간</small></div><div class="t">A안 · 실습 과정 (희망안)</div></div>
+    <div class="stat"><div class="n">4<small>시간</small></div><div class="t">B안 · 압축 과정 (검토안)</div></div>
+    <div class="stat"><div class="n">5<small>가지</small></div><div class="t">희망 교육 내용 검토</div></div>
+  </div>
+</section></div>
+
+<!-- 02 요청 이해 ─────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div style="display:grid; grid-template-columns: 720px 1fr; gap: 60px;">
+    <div>
+      <div class="stitle"><span class="l1">요청을</span><span class="l2">이렇게</span><span class="l2">이해했습니다</span></div>
+      <p class="small" style="margin-top:50px; max-width:520px">보내주신 교육 문의 메일의 내용을 정리했습니다. 비어 있는 항목은 회신 주시면 반영하겠습니다.</p>
+    </div>
+    <table class="lines">
+      <tbody>
+        <tr><th>대상</th><td>사무직 임직원 — 영업 · 마케팅 · 경영지원</td></tr>
+        <tr><th>인원</th><td>약 20명</td></tr>
+        <tr><th>일정</th><td>다음 달 중 · 날짜 <span class="tbd">[확인 필요]</span></td></tr>
+        <tr><th>시간</th><td>1일 6시간 실습 희망 · 4시간 과정도 검토</td></tr>
+        <tr><th>장소</th><td>사내 교육장</td></tr>
+        <tr><th>희망 내용</th><td>① AI · Claude 기초와 보안<br>② 메일 · 보고서 · 회의록 작성<br>③ 엑셀 데이터 정리 · 보고 자동화<br>④ 우리 회사 업무에 맞춘 실습<br>⑤ 사내 ERP에 AI가 직접 전표 입력</td></tr>
+        <tr><th>요청 자료</th><td>커리큘럼 · 비용 · 강사 프로필 · 준비사항</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><div class="src">출처: 교육 문의 메일</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 03 고객사 이해 ───────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div style="display:grid; grid-template-columns: 560px 1fr; gap: 80px;">
+    <div>
+      <div class="stitle"><span class="l1">고객사</span><span class="l2">이해</span></div>
+      <div class="ph" style="height:560px; margin-top:50px; background-image:url('assets/ai_about.jpg')"></div>
+    </div>
+    <div>
+      <p style="font-size:44px; font-weight:500; letter-spacing:-0.02em; line-height:1.25; margin-top:6px">“빛나는 취향의 발견, 더현대Hi”</p>
+      <table class="lines" style="margin-top:34px; font-size:22px">
+        <tbody>
+          <tr><th>운영</th><td>현대백화점 더현대Hi사업부 — 현대백화점은 “고객의 생활에 차별적 가치를 제공하는 온-오프라인 라이프 플랫폼”</td></tr>
+          <tr><th>전문관</th><td>현대식품관 · 컨템패션관 · 뷰티관 · 이머징관 · 리빙관 · 레저관 · 키즈관</td></tr>
+          <tr><th>AI 서비스</th><td>대화형 쇼핑 도우미 <b>AI 헤이디</b> — 고객은 이미 AI와 대화하며 쇼핑</td></tr>
+          <tr><th>직무 구성</th><td>영업/마케팅 (마케팅 · 영업관리 · 회원운영) · 경영지원 (안전관리 · 인사/교육 · 총무 · 재경)</td></tr>
+        </tbody>
+      </table>
+      <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:14px; margin-top:34px">
+        <div class="stat" style="min-height:170px"><div class="n" style="font-size:66px">7<small>개</small></div><div class="t">전문관</div></div>
+        <div class="stat" style="min-height:170px"><div class="n" style="font-size:66px">1985</div><div class="t">압구정본점 · 업계 최초 POS 도입</div></div>
+        <div class="stat" style="min-height:170px"><div class="n" style="font-size:66px">2016</div><div class="t">더현대닷컴 오픈</div></div>
+        <div class="stat" style="min-height:170px"><div class="n" style="font-size:66px">2017</div><div class="t">통합멤버십 H.Point 론칭</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="src"><b>출처</b> (research/site.md · 수집 2026-12-09) — hi.thehyundai.com/homefeed · hi.thehyundai.com/heydi · recruit.ehyundai.com/company-introduction/view.nhd?coCd=HDEHR · ehyundai.com/newPortal/group/GI/GI000002.do · 사진은 AI 생성 이미지</div>
+    <div class="pg"></div>
+  </div>
+</section></div>
+
+<!-- 04 요청별 검토 ───────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="stitle"><span class="l1">다섯 가지 요청,</span><span class="l2">이렇게 진행합니다</span></div>
+  <div class="acc" style="margin-top:54px">
+    <div class="row"><div class="no">01</div><div><div class="q">AI · Claude 기초와 보안</div><div class="a">‘넣으면 안 되는 정보’ 중심. 사내 AI 사용 규정이 있으면 그 기준으로 설명합니다.</div></div><div><span class="tag ok">가능</span></div><div class="ic">+</div></div>
+    <div class="row"><div class="no">02</div><div><div class="q">메일 · 보고서 · 회의록 작성</div><div class="a">영업 · 마케팅 · 경영지원 부서별 예시 문서로 실습합니다.</div></div><div><span class="tag ok">가능</span></div><div class="ic">+</div></div>
+    <div class="row"><div class="no">03</div><div><div class="q">엑셀 데이터 정리 · 보고 자동화</div><div class="a">정리 → 요약 → 보고서 초안까지. 매일 자동으로 도는 시스템 구축은 하루 교육 범위 밖이며, 실습은 가상 데이터로 진행합니다.</div></div><div><span class="tag lim">한계 있음</span></div><div class="ic">+</div></div>
+    <div class="row"><div class="no">04</div><div><div class="q">우리 회사 업무에 맞춘 실습</div><div class="a">사전 설문(부서별 반복 업무)을 받아 비슷한 가상 자료로 실습 세트를 만듭니다. 실제 사내 자료는 쓰지 않습니다.</div></div><div><span class="tag lim">한계 있음</span></div><div class="ic">+</div></div>
+    <div class="row"><div class="no">05</div><div><div class="q">사내 ERP에 AI가 직접 전표 입력</div><div class="a">시스템 연동 · 권한 · 회계 통제가 걸린 개발 사안입니다. 대안으로 <b>AI가 업로드 양식에 전표 초안 → 담당자 검토 → 기존 업로드 기능으로 입력</b> 흐름을 시연합니다.</div></div><div><span class="tag hard">어려움</span></div><div class="ic">×</div></div>
+  </div>
+  <div class="footer"><div class="src">‘한계 있음 · 어려움’ 항목은 교육 범위 기준 확정 후 최종 조정 <span class="tbd" style="font-size:14px">[확인 필요]</span></div><div class="pg"></div></div>
+</section></div>
+
+<!-- 05 교육 프로세스 도식 (모션) ───────────────── -->
+<div class="frame" data-title="교육 프로세스 (도식)"><section class="slide">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end">
+    <div class="stitle"><span class="l1">위켄즈</span><span class="l2">교육 프로세스</span></div>
+    <p class="small" style="max-width:600px; text-align:right">진단에서 시작해 강의 후 2주 보완까지 —<br>강의 하루로 끝나지 않는 다섯 단계</p>
+  </div>
+  <div class="dia">
+    <span class="looplab">↺ 2주간 보완 교육</span>
+    <svg class="dsvg" viewBox="0 0 1680 330" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" style="fill: var(--brand)"/>
+        </marker>
+      </defs>
+      <path class="track" d="M168 170 L1512 170"/>
+      <path class="draw"  d="M168 170 L1512 170"/>
+      <path class="loop"  d="M1512 118 C1512 30, 1176 30, 1176 118" marker-end="url(#arr)"/>
+      <circle class="runner-glow" r="22"><animateMotion dur="5s" begin="indefinite" repeatCount="indefinite" path="M168 170 L1512 170"/></circle>
+      <circle class="runner" r="8"><animateMotion dur="5s" begin="indefinite" repeatCount="indefinite" path="M168 170 L1512 170"/></circle>
+      <g class="node" style="--i:0"><circle class="halo" cx="168"  cy="170" r="46"/><circle class="core" cx="168"  cy="170" r="46"/><text class="num" x="168"  y="170">01</text></g>
+      <g class="node" style="--i:1"><circle class="halo" cx="504"  cy="170" r="46"/><circle class="core" cx="504"  cy="170" r="46"/><text class="num" x="504"  y="170">02</text></g>
+      <g class="node" style="--i:2"><circle class="halo" cx="840"  cy="170" r="46"/><circle class="core" cx="840"  cy="170" r="46"/><text class="num" x="840"  y="170">03</text></g>
+      <g class="node" style="--i:3"><circle class="halo" cx="1176" cy="170" r="46"/><circle class="core" cx="1176" cy="170" r="46"/><text class="num" x="1176" y="170">04</text></g>
+      <g class="node last" style="--i:4"><circle class="halo" cx="1512" cy="170" r="46"/><circle class="core" cx="1512" cy="170" r="46"/><text class="num" x="1512" y="170">05</text></g>
+    </svg>
+    <div class="dcards">
+      <div class="dcard" style="--i:0"><div class="k">STEP 01</div><b>고객 진단</b><p>조직 · 대상 · 업무 환경을 먼저 살핍니다</p></div>
+      <div class="dcard" style="--i:1"><div class="k">STEP 02</div><b>필요사항 파악</b><p>부서별로 꼭 필요한 것을 확인합니다</p></div>
+      <div class="dcard" style="--i:2"><div class="k">STEP 03</div><b>맞춤형<br>커리큘럼 구성</b><p>필요사항에 맞춰 과정을 설계합니다</p></div>
+      <div class="dcard" style="--i:3"><div class="k">STEP 04</div><b>현장 강의 제공</b><p>고객사 현장에서 실습 중심으로 진행합니다</p></div>
+      <div class="dcard" style="--i:4"><div class="k">STEP 05</div><b>질의응답 및<br>2주간 보완 교육</b><p>강의 후 질문을 받고 2주간 보완합니다</p></div>
+    </div>
+  </div>
+  <div class="footer"><div class="src">출처: 주식회사 위켄즈 교육 프로세스 (운영정책 7장)</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 06 과정안 ─────────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end">
+    <div class="stitle"><span class="l1">과정</span><span class="l2">구성</span></div>
+    <p class="small" style="max-width:560px; text-align:right">A안을 권장합니다. 일정 · 예산에 따라 B안으로 압축할 수 있습니다.</p>
+  </div>
+  <div class="svc">
+    <div class="c dark" style="background-image:url('assets/ai_workshop.jpg')">
+      <span class="badge">권장</span>
+      <div class="lab">A안 · 교육 시간</div>
+      <div class="hrs">6시간</div>
+      <div class="desc">희망 내용 ①~④ 전체 실습<br>⑤ ERP 대안 흐름 시연</div>
+      <div class="name">실습 과정 —<br>하루 집중</div>
+    </div>
+    <div class="c">
+      <div class="lab">B안 · 교육 시간</div>
+      <div class="hrs">4시간</div>
+      <div class="desc">①②③ 중심 · ④ 짧은 실습<br>⑤ 대안 흐름은 설명</div>
+      <div class="name">압축 과정</div>
+    </div>
+    <div class="c">
+      <div class="lab">공통 · 사전 준비</div>
+      <div class="hrs">사전 설문</div>
+      <div class="desc">부서별 반복 업무 3가지를 받아 비슷한 가상 자료로 실습 세트 제작</div>
+      <div class="name">맞춤<br>실습 세트</div>
+    </div>
+    <div class="c">
+      <div class="lab">공통 · 요청 ⑤ 대안</div>
+      <div class="hrs">사람이 검토</div>
+      <div class="desc">AI가 업로드 양식에 전표 초안 작성 → 담당자 검토 → 기존 업로드 기능으로 입력</div>
+      <div class="name">ERP<br>대안 흐름</div>
+    </div>
+  </div>
+  <div class="footer"><div class="src">출처: 기획안 · 사진은 AI 생성 이미지</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 06 시간표 ─────────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="stitle"><span class="l1">시간표</span></div>
+  <div class="tt2">
+    <div>
+      <h3>A안 · 6시간 <small>09:30–16:30 · 점심 · 휴식 제외 6시간</small></h3>
+      <table class="tt"><tbody>
+        <tr><td class="t">09:30–10:30</td><td class="k">이론 · 실습</td><td>AI · Claude 기초 — 할 수 있는 것 / 못 하는 것, 질문 잘하는 법<span class="r">①</span></td></tr>
+        <tr><td class="t">10:30–11:00</td><td class="k">이론</td><td>AI 보안 — 넣으면 안 되는 정보, 결과물 검증 습관<span class="r">①</span></td></tr>
+        <tr><td class="t">11:00–12:30</td><td class="k">실습</td><td>메일 · 보고서 · 회의록 작성 (부서별 예시)<span class="r">②</span></td></tr>
+        <tr class="br"><td class="t">12:30–13:30</td><td></td><td>점심</td></tr>
+        <tr><td class="t">13:30–15:00</td><td class="k">실습</td><td>엑셀 정리 · 요약 · 보고서 초안 + 전표 초안 시연<span class="r">③ ⑤</span></td></tr>
+        <tr class="br"><td class="t">15:00–15:10</td><td></td><td>휴식</td></tr>
+        <tr><td class="t">15:10–16:10</td><td class="k">실습</td><td>우리 회사 업무 실습 (사전 설문 기반 가상 자료)<span class="r">④</span></td></tr>
+        <tr><td class="t">16:10–16:30</td><td class="k">정리</td><td>부서별 활용 계획 공유 · Q&amp;A</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3>B안 · 4시간 <small>13:00–17:00 · 오전 09:00–13:00도 가능</small></h3>
+      <table class="tt"><tbody>
+        <tr><td class="t">13:00–13:50</td><td class="k">이론 · 실습</td><td>AI · Claude 기초 + 보안 핵심<span class="r">①</span></td></tr>
+        <tr><td class="t">13:50–14:50</td><td class="k">실습</td><td>메일 · 보고서 · 회의록 작성<span class="r">②</span></td></tr>
+        <tr class="br"><td class="t">14:50–15:00</td><td></td><td>휴식</td></tr>
+        <tr><td class="t">15:00–16:10</td><td class="k">실습</td><td>엑셀 정리 · 보고서 초안 (⑤ 대안 흐름 설명)<span class="r">③ ⑤</span></td></tr>
+        <tr><td class="t">16:10–16:50</td><td class="k">실습</td><td>부서별 업무 미니 실습<span class="r">④</span></td></tr>
+        <tr><td class="t">16:50–17:00</td><td class="k">정리</td><td>Q&amp;A</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="footer"><div class="src">시작 시각은 협의 · 출처: 기획안</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 07 진행 과정 ──────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="proc">
+    <div>
+      <div class="stitle"><span class="l1">이번 과정에</span><span class="l2">적용하면</span></div>
+      <div class="counter" style="margin-top:34px">05<small> 단계</small></div>
+      <div class="steps" style="margin-top:18px">
+        <div class="step"><div class="k">01</div><div><b>고객 진단</b><span>문의 메일 검토 · 요청 5가지 판단 (이 제안서)</span></div></div>
+        <div class="step"><div class="k">02</div><div><b>필요사항 파악</b><span>사전 설문 — 부서별 반복 업무 3가지 · AI 경험 수준</span></div></div>
+        <div class="step"><div class="k">03</div><div><b>맞춤형 커리큘럼 구성</b><span>A안 6시간 / B안 4시간 · 가상 자료 실습 세트</span></div></div>
+        <div class="step"><div class="k">04</div><div><b>현장 강의 제공</b><span>사내 교육장 실습 강의</span></div></div>
+        <div class="step"><div class="k">05</div><div><b>질의응답 및 2주간 보완 교육</b><span>현장 Q&amp;A · 활용 계획 공유 후 2주간 보완</span></div></div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="ph" style="background-image:url('assets/ai_process_b.jpg')"></div>
+      <div class="ph" style="background-image:url('assets/ai_process_a.jpg')"></div>
+    </div>
+  </div>
+  <div class="footer"><div class="src">출처: 기획안 · 사진은 AI 생성 이미지</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 08 비용 ───────────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="stitle"><span class="l1">교육비</span><span class="l2">산정</span></div>
+  <div class="formula">교육비 = <b>강사료</b> + <b>보조강사료</b> × 인원 + <b>출장비</b></div>
+  <p class="small" style="margin-top:14px">보조강사 인원은 ‘강사 1명당 최대 인원’ · ‘보조강사 배치 기준’에 수강 인원 20명을 적용해 결정 · 부가세 포함 여부 <span class="tbd">[확인 필요]</span></p>
+  <div class="cost">
+    <div class="stat"><div class="lab">강사료</div><div class="v">A안 원데이 <span class="tbd">[확인 필요]</span><br>B안 원데이 <span class="tbd">[확인 필요]</span></div></div>
+    <div class="stat"><div class="lab">보조강사료</div><div class="v">단가 <span class="tbd">[확인 필요]</span><br>인원 <span class="tbd">[확인 필요]</span></div></div>
+    <div class="stat"><div class="lab">출장비</div><div class="v">기준 <span class="tbd">[확인 필요]</span></div></div>
+    <div class="stat" style="background:var(--brand); border-color:var(--brand)"><div class="lab" style="color:#F5F2ED">합계</div><div class="v" style="color:#F5F2ED">A안 <span class="tbd">[확인 필요]</span><br>B안 <span class="tbd">[확인 필요]</span></div></div>
+  </div>
+  <div class="footer"><div class="src">금액 · 기준: 주식회사 위켄즈 운영정책</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 09 진행 조건 ──────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="stitle"><span class="l1">진행</span><span class="l2">조건</span></div>
+  <div class="cards2">
+    <div class="card">
+      <h3>인원 기준</h3>
+      <table class="lines" style="font-size:24px"><tbody>
+        <tr><th style="width:300px">강사 1명당 최대 인원</th><td><span class="tbd">[확인 필요]</span></td></tr>
+        <tr><th style="width:300px">보조강사 배치 기준</th><td><span class="tbd">[확인 필요]</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>결제 조건</h3>
+      <table class="lines" style="font-size:24px"><tbody>
+        <tr><th>계약금</th><td><span class="tbd">[확인 필요]</span></td></tr>
+        <tr><th>잔금</th><td><span class="tbd">[확인 필요]</span></td></tr>
+        <tr><th>세금계산서</th><td><span class="tbd">[확인 필요]</span></td></tr>
+        <tr><th>입금 계좌</th><td><span class="tbd">[확인 필요]</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="footer"><div class="src">조건 · 기준: 주식회사 위켄즈 운영정책</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 10 강사 ───────────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="stitle"><span class="l1">강사</span><span class="l2">소개</span></div>
+  <div class="quote">
+    <div>
+      <div class="portrait"><span class="tbd" style="font-size:24px">강사 사진 [확인 필요]</span></div>
+      <p class="small" style="margin-top:14px">주강사 <span class="tbd">[확인 필요]</span></p>
+    </div>
+    <div>
+      <blockquote>강사 소개 문장 <span class="tbd">[확인 필요]</span></blockquote>
+      <ul>
+        <li><em>경력</em><span><span class="tbd">[확인 필요]</span></span></li>
+        <li><em>주요 강의 이력</em><span><span class="tbd">[확인 필요]</span></span></li>
+        <li><em>보조강사</em><span><span class="tbd">[확인 필요]</span></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><div class="src">강사 사진은 원본 사진 사용 예정</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 11 준비사항 ───────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div style="display:grid; grid-template-columns: 640px 1fr; gap: 80px;">
+    <div>
+      <div class="stitle"><span class="l1">교육 전에</span><span class="l2">함께</span><span class="l2">정할 것</span></div>
+      <p class="small" style="margin-top:50px; max-width:460px">회신 주시면 일정 · 맞춤 실습안 · 최종 견적을 확정해 드립니다.</p>
+      <div class="cta light" style="margin-top:30px"><span>회신 요청</span><i>→</i></div>
+    </div>
+    <div class="acc">
+      <div class="row" style="grid-template-columns: 1fr 50px"><div class="q" style="font-size:25px">희망 날짜 · 시작 시각, A안 / B안 결정</div><div class="ic">+</div></div>
+      <div class="row" style="grid-template-columns: 1fr 50px"><div class="q" style="font-size:25px">교육장 위치 · 수강생 PC 지급 여부 · 와이파이 · 화면</div><div class="ic">+</div></div>
+      <div class="row" style="grid-template-columns: 1fr 50px"><div><div class="q" style="font-size:25px">수강생 Claude 계정 · 사내 AI 사용 규정</div><div class="a">계정을 회사가 준비하는지, 외부 AI에 넣을 수 있는 정보 범위가 정해져 있는지</div></div><div class="ic">×</div></div>
+      <div class="row" style="grid-template-columns: 1fr 50px"><div class="q" style="font-size:25px">부서별 인원 구성 · AI 사용 경험 수준 · 사전 설문 회신 일정</div><div class="ic">+</div></div>
+      <div class="row" style="grid-template-columns: 1fr 50px"><div class="q" style="font-size:25px">엑셀 버전 · 사내 파일 반출 제한</div><div class="ic">+</div></div>
+      <div class="row" style="grid-template-columns: 1fr 50px"><div class="q" style="font-size:25px">ERP 종류 · 일괄 업로드(엑셀) 기능 여부 · 기대 수준</div><div class="ic">+</div></div>
+      <div class="row" style="grid-template-columns: 1fr 50px"><div class="q" style="font-size:25px">예산 범위 · 수료증 · 만족도 조사 · 결과 보고서 · 촬영 여부</div><div class="ic">+</div></div>
+    </div>
+  </div>
+  <div class="footer"><div class="src">출처: 기획안 ‘고객사에 물어볼 것’</div><div class="pg"></div></div>
+</section></div>
+
+<!-- 12 마무리 ─────────────────────────────────── -->
+<div class="frame" data-title="마무리 · 연락처"><section class="slide end">
+  <div class="top" style="background-image:url('assets/ai_hero_blur.jpg')">
+    <div class="stitle"><span class="l1">다음 단계,</span><span class="l2">함께 정해요</span></div>
+    <p class="small">일정과 과정안을 정해 주시면 맞춤 실습안과 최종 견적으로 다시 찾아뵙겠습니다.</p>
+    <div class="form">
+      <div class="f"><em>회사</em>주식회사 위켄즈 (Weekends Inc.)</div>
+      <div class="f"><em>대표</em>양충원</div>
+      <div class="f"><em>전화</em>070-7672-0701</div>
+      <div class="f"><em>메일</em>info@weekends.co.kr</div>
+      <div class="cta"><span>감사합니다</span><i>→</i></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div><b>회사</b>주식회사 위켄즈 · 사업자등록번호 736-86-02493</div>
+    <div><b>주소</b>서울 성동구 연무장길 76,<br>성수AK밸리 903, 904호</div>
+    <div><b>홈페이지</b>weekends.co.kr</div>
+  </div>
+  <div class="giant">ai at work</div>
+</section></div>
+
+</main>
+<script>
+  const frames = [...document.querySelectorAll('.frame')];
+  const total = String(frames.length).padStart(2, '0');
+
+  // 쪽 번호 자동 (장표를 넣고 빼도 맞춰짐)
+  frames.forEach((f, i) => {
+    f.id = 's' + (i + 1);
+    const pg = f.querySelector('.pg');
+    if (pg) pg.textContent = String(i + 1).padStart(2, '0') + ' / ' + total;
+  });
+
+  // 목차 만들기 — data-title, 없으면 섹션 제목(.stitle)
+  const list = document.getElementById('tocList');
+  const links = frames.map((f, i) => {
+    const st = f.querySelector('.stitle');
+    const title = f.dataset.title || (st ? [...st.children].map(c => c.textContent).join(' ') : '장표 ' + (i + 1));
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#s${i + 1}"><span>${String(i + 1).padStart(2, '0')}</span>${title}</a>`;
+    li.querySelector('a').addEventListener('click', e => {
+      e.preventDefault();
+      f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    list.appendChild(li);
+    return li.querySelector('a');
+  });
+
+  // 목차 열기 · 닫기 (상태 기억)
+  const KEY = 'proposal-toc';
+  const store = {   // localStorage를 못 쓰는 환경(일부 미리보기 · 보안 설정)에서도 동작
+    get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  };
+  const setToc = on => {
+    document.body.classList.toggle('toc-on', on);
+    store.set(on ? '1' : '0');
+    fit();
+  };
+  document.getElementById('tocOpen').addEventListener('click', () => setToc(true));
+  document.getElementById('tocClose').addEventListener('click', () => setToc(false));
+  document.addEventListener('keydown', e => {
+    if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey) setToc(!document.body.classList.contains('toc-on'));
+  });
+
+  // 화면에서만: 슬라이드를 남은 너비에 맞춰 축소 (인쇄 시에는 원래 크기)
+  function fit() {
+    const panel = document.body.classList.contains('toc-on') ? 290 : 0;
+    const s = Math.min(1, (window.innerWidth - panel - 64) / 1920);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', () => document.documentElement.style.setProperty('--s', 1));
+  window.addEventListener('afterprint', fit);
+
+  const saved = store.get();
+  document.body.classList.toggle('toc-on', saved === null ? window.innerWidth > 1100 : saved === '1');
+  fit();
+
+  // 지금 보는 장표 표시 + 도식 모션은 화면에 들어올 때마다 다시 재생
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const i = frames.indexOf(en.target);
+      if (en.isIntersecting && en.intersectionRatio > 0.55) {
+        if (!en.target.classList.contains('play')) {
+          en.target.classList.add('play');
+          const motions = en.target.querySelectorAll('animateMotion');
+          if (motions.length) {
+            clearTimeout(en.target._t);
+            en.target._t = setTimeout(() => motions.forEach(m => m.beginElement()), 2600);
+          }
+        }
+      } else if (!en.isIntersecting) {
+        en.target.classList.remove('play');
+      }
+    });
+  }, { threshold: [0, 0.55] });
+  frames.forEach(f => io.observe(f));
+
+  // 목차 표시: 화면 가운데에 가장 가까운 장표
+  function markActive() {
+    const mid = window.innerHeight / 2;
+    let best = 0, dist = Infinity;
+    frames.forEach((f, i) => {
+      const r = f.getBoundingClientRect();
+      const d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (d < dist) { dist = d; best = i; }
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) best = frames.length - 1;
+    links.forEach((a, j) => a.classList.toggle('on', j === best));
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(markActive), { passive: true });
+  window.addEventListener('resize', markActive);
+  markActive();
+</script>
+</body>
+</html>
