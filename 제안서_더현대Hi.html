@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임직원 AI 실무 교육 제안서 — 더현대Hi</title>
+<!--
+  ───────────────────────────────────────────────────────────
+  제안서 템플릿 (1920×1080 · 인쇄 → PDF)
+  다음 제안서에서 바꿀 것:
+    1) :root 의 --brand 한 줄 (고객사 research/site.md 브랜드 색)
+    2) 고객사 이름 · 로고 · 고객사 이해 장 (research/site.md 에서만)
+    3) 요청 · 판단 · 과정안 (기획안.md 에서)
+    4) 금액 · 계좌 · 조건 (asset/회사정보_및_운영정책.md 에서만)
+    5) 이미지 (assets/ai_*.jpg · gen_images.py)
+  [확인 필요] 는 .tbd 로 표시 — 값이 정해지면 운영정책 파일부터 고친 뒤 여기 반영
+  ───────────────────────────────────────────────────────────
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    /* 브랜드 색 — research/site.md 4장 '검정 (로고 · 주 버튼)' #000000. 고객사가 바뀌면 이 한 줄만 교체 */
+    --brand: #000000;
+  }
+
+  /* 무채색 바탕 값도 site.md 4장 (본문 #222222 · 바탕 #F7F7F7 · 흰색) */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9d9d9; }
+  body {
+    font-family: "Pretendard", "Pretendard Variable", -apple-system, "Malgun Gothic", sans-serif;
+    color: #222222;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  /* ── 화면 보기: 슬라이드를 창 너비에 맞춰 축소 ── */
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 32px 0; }
+  .frame { width: calc(1920px * var(--s, 1)); height: calc(1080px * var(--s, 1)); box-shadow: 0 6px 30px rgba(0,0,0,.18); }
+  .slide {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    background: #FFFFFF; transform: scale(var(--s, 1)); transform-origin: 0 0;
+    padding: 110px 140px 120px;
+  }
+
+  /* ── 공통 요소 ── */
+  .eyebrow { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+  h1 { font-size: 96px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: var(--brand); }
+  h2 { font-size: 60px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--brand); margin-top: 18px; }
+  .lead { font-size: 30px; line-height: 1.6; color: #222222; margin-top: 28px; max-width: 1300px; }
+  .rule { width: 72px; height: 6px; background: var(--brand); margin: 36px 0 0; }
+  .muted { color: color-mix(in srgb, #222222 60%, #FFFFFF); }
+  .tbd {
+    display: inline-block; padding: 2px 14px; border: 2px dashed var(--brand);
+    font-weight: 700; font-size: .9em; color: var(--brand); background: #F7F7F7; white-space: nowrap;
+  }
+  .footer {
+    position: absolute; left: 140px; right: 140px; bottom: 44px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 40px;
+    font-size: 17px; line-height: 1.5; color: color-mix(in srgb, #222222 55%, #FFFFFF);
+    border-top: 1px solid #e6e6e6; padding-top: 16px;
+  }
+  .footer .src { max-width: 1400px; }
+  .footer .src b { color: #222222; font-weight: 600; }
+  .footer .pg { font-weight: 700; color: var(--brand); white-space: nowrap; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 26px; line-height: 1.5; }
+  th, td { text-align: left; vertical-align: top; padding: 18px 22px; border-bottom: 1px solid #e3e3e3; }
+  thead th { font-size: 22px; font-weight: 700; letter-spacing: .04em; color: #FFFFFF; background: var(--brand); border-bottom: none; }
+  tbody th { width: 260px; font-weight: 700; color: var(--brand); background: #F7F7F7; }
+  .body { margin-top: 56px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .card { background: #F7F7F7; padding: 40px 44px; }
+  .card h3 { font-size: 32px; font-weight: 800; color: var(--brand); margin-bottom: 18px; }
+  .card p, .card li { font-size: 25px; line-height: 1.6; }
+  .card ul { list-style: none; }
+  .card li { padding-left: 26px; position: relative; margin: 8px 0; }
+  .card li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--brand); }
+
+  .pill { display: inline-block; min-width: 132px; text-align: center; padding: 4px 16px; font-size: 21px; font-weight: 800; border: 2px solid var(--brand); }
+  .pill.ok   { background: var(--brand); color: #FFFFFF; }
+  .pill.lim  { background: #FFFFFF; color: var(--brand); }
+  .pill.hard { background: #F7F7F7; color: var(--brand); border-style: dashed; }
+
+  .tt td:first-child { width: 230px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--brand); }
+  .tt td.tag { width: 190px; white-space: nowrap; }
+  .tt tr.break td { color: color-mix(in srgb, #222222 55%, #FFFFFF); background: #F7F7F7; font-size: 22px; padding: 10px 22px; }
+
+  .formula {
+    font-size: 34px; font-weight: 700; line-height: 1.7; padding: 40px 48px;
+    border-left: 8px solid var(--brand); background: #F7F7F7; color: #222222;
+  }
+  .formula small { display: block; font-size: 22px; font-weight: 500; margin-top: 10px; }
+
+  /* ── 표지 · 마무리 ── */
+  .cover { padding: 0; display: grid; grid-template-columns: 860px 1fr; }
+  .cover .left { padding: 120px 100px 110px 140px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .photo { background: center / cover no-repeat; }
+  .logos { display: flex; align-items: center; gap: 36px; }
+  .logos img.client { height: 64px; }
+  .logos img.weekends { height: 36px; }
+  .logos .x { font-size: 30px; color: color-mix(in srgb, #222222 45%, #FFFFFF); }
+  .meta { font-size: 26px; line-height: 1.8; }
+  .meta b { color: var(--brand); }
+
+  .about { display: grid; grid-template-columns: 1fr 600px; gap: 80px; }
+  .about .photo { height: 790px; margin-top: -10px; background: center / cover no-repeat; }
+  .facts { margin-top: 44px; display: grid; gap: 22px; }
+  .fact { display: grid; grid-template-columns: 220px 1fr; gap: 24px; font-size: 25px; line-height: 1.55; padding-bottom: 20px; border-bottom: 1px solid #e6e6e6; }
+  .fact b { color: var(--brand); font-weight: 800; }
+
+  .closing { padding: 0; }
+  .closing .photo { position: absolute; inset: 0; background: center / cover no-repeat; }
+  .closing .panel {
+    position: absolute; left: 140px; top: 150px; width: 900px; background: #FFFFFF;
+    padding: 80px 80px 70px;
+  }
+  .closing .contact { margin-top: 44px; font-size: 25px; line-height: 1.9; }
+  .closing .contact b { display: inline-block; width: 150px; color: var(--brand); }
+
+  /* ── 인쇄 → PDF (1920×1080 한 장씩) ── */
+  @page { size: 1920px 1080px; margin: 0; }
+  @media print {
+    html, body { background: #FFFFFF; }
+    .deck { display: block; padding: 0; gap: 0; }
+    .frame { width: 1920px; height: 1080px; box-shadow: none; break-after: page; page-break-after: always; }
+    .frame:last-child { break-after: auto; page-break-after: auto; }
+    .slide { transform: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 01 표지 ─────────────────────────────── -->
+<div class="frame"><section class="slide cover">
+  <div class="left">
+    <div class="logos">
+      <img class="client" src="assets/client_logo_hihi.svg" alt="더현대Hi">
+      <span class="x">×</span>
+      <img class="weekends" src="asset/logo_weekends_black.png" alt="Weekends">
+    </div>
+    <div>
+      <div class="eyebrow">Proposal · 2026.12</div>
+      <h1 style="margin-top:28px">임직원<br>AI 실무 교육<br>제안서</h1>
+      <div class="rule"></div>
+      <p class="lead" style="font-size:32px">영업 · 마케팅 · 경영지원 임직원을 위한<br>1일 실습형 Claude 활용 과정</p>
+    </div>
+    <div class="meta">
+      <div><b>수신</b>&nbsp; 더현대Hi · 현대백화점 인재개발 담당자 귀하</div>
+      <div><b>제안</b>&nbsp; 주식회사 위켄즈</div>
+    </div>
+  </div>
+  <div class="photo" style="background-image:url('assets/ai_cover.jpg')"></div>
+</section></div>
+
+<!-- 02 요청 이해 ─────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="eyebrow">01 · 요청 이해</div>
+  <h2>보내주신 요청을 이렇게 이해했습니다</h2>
+  <div class="body">
+    <table>
+      <tbody>
+        <tr><th>대상</th><td>사무직 임직원 — 영업 · 마케팅 · 경영지원</td></tr>
+        <tr><th>인원</th><td>약 20명</td></tr>
+        <tr><th>일정</th><td>다음 달 중 · 날짜 <span class="tbd">[확인 필요]</span></td></tr>
+        <tr><th>시간</th><td>1일 6시간 실습 희망 · 4시간 과정도 검토</td></tr>
+        <tr><th>장소</th><td>사내 교육장</td></tr>
+        <tr><th>희망 내용</th><td>① AI · Claude 기초와 보안 &nbsp;② 메일 · 보고서 · 회의록 작성 &nbsp;③ 엑셀 데이터 정리 · 보고 자동화<br>④ 우리 회사 업무에 맞춘 실습 &nbsp;⑤ 사내 ERP에 AI가 직접 전표 입력</td></tr>
+        <tr><th>요청 자료</th><td>커리큘럼 · 비용 · 강사 프로필 · 준비사항</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><div class="src">출처: 교육 문의 메일</div><div class="pg">02</div></div>
+</section></div>
+
+<!-- 03 고객사 이해 ───────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="about">
+    <div>
+      <div class="eyebrow">02 · 고객사 이해</div>
+      <h2>빛나는 취향의 발견, 더현대Hi</h2>
+      <div class="facts">
+        <div class="fact"><b>운영</b><span>현대백화점 더현대Hi사업부 — 현대백화점은 “고객의 생활에 차별적 가치를 제공하는 온-오프라인 라이프 플랫폼”</span></div>
+        <div class="fact"><b>전문관</b><span>현대식품관 · 컨템패션관 · 뷰티관 · 이머징관 · 리빙관 · 레저관 · 키즈관</span></div>
+        <div class="fact"><b>콘텐츠</b><span>기프트 가이드 · 매거진 · 아이콘샵 큐레이션 · 라이브 · 브랜드 스토리</span></div>
+        <div class="fact"><b>AI 서비스</b><span>대화형 쇼핑 도우미 <b style="font-weight:800">AI 헤이디</b> — 고객이 이미 AI와 대화하며 쇼핑</span></div>
+        <div class="fact"><b>새 기술의 역사</b><span>1985 압구정본점 개관 · 업계 최초 POS 시스템 도입 / 2016 더현대닷컴 / 2017 통합멤버십 H.Point</span></div>
+        <div class="fact"><b>직무 구성</b><span>영업/마케팅 (마케팅 · 영업관리 · 회원운영) · 경영지원 (안전관리 · 인사/교육 · 총무 · 재경)</span></div>
+      </div>
+    </div>
+    <div class="photo" style="background-image:url('assets/ai_about.jpg')"></div>
+  </div>
+  <div class="footer">
+    <div class="src"><b>출처</b> (research/site.md · 수집 2026-12-09) — hi.thehyundai.com/homefeed · hi.thehyundai.com/heydi · recruit.ehyundai.com/company-introduction/view.nhd?coCd=HDEHR · ehyundai.com/newPortal/group/GI/GI000002.do<br>사진은 AI로 생성한 이미지이며 실제 매장 · 인물이 아닙니다.</div>
+    <div class="pg">03</div>
+  </div>
+</section></div>
+
+<!-- 04 요청별 판단 ───────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="eyebrow">03 · 요청별 검토</div>
+  <h2>다섯 가지 요청, 이렇게 진행합니다</h2>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:330px">요청</th><th style="width:180px">판단</th><th>진행 방식</th></tr></thead>
+      <tbody>
+        <tr><td><b>① AI · Claude 기초와 보안</b></td><td><span class="pill ok">가능</span></td><td>‘넣으면 안 되는 정보’ 중심. 사내 AI 사용 규정이 있으면 그 기준으로 설명</td></tr>
+        <tr><td><b>② 메일 · 보고서 · 회의록</b></td><td><span class="pill ok">가능</span></td><td>영업 · 마케팅 · 경영지원 부서별 예시 문서로 실습</td></tr>
+        <tr><td><b>③ 엑셀 정리 · 보고 자동화</b></td><td><span class="pill lim">한계 있음</span></td><td>정리 → 요약 → 보고서 초안까지. 매일 자동으로 도는 시스템 구축은 하루 교육 범위 밖 · 실습은 가상 데이터</td></tr>
+        <tr><td><b>④ 우리 회사 맞춤 실습</b></td><td><span class="pill lim">한계 있음</span></td><td>사전 설문(부서별 반복 업무)을 받아 비슷한 <b>가상 자료</b>로 실습 세트 제작 · 실제 사내 자료는 쓰지 않음</td></tr>
+        <tr><td><b>⑤ ERP 전표 직접 입력</b></td><td><span class="pill hard">어려움</span></td><td>시스템 연동 · 권한 · 회계 통제가 걸린 개발 사안. 대안: <b>AI가 업로드 양식에 전표 초안 → 담당자 검토 → 기존 업로드 기능으로 입력</b> 흐름을 시연</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><div class="src">‘한계 있음 · 어려움’ 항목은 교육 범위 기준 확정 후 최종 조정 <span class="tbd" style="font-size:15px">[확인 필요]</span></div><div class="pg">04</div></div>
+</section></div>
+
+<!-- 05 A안 6시간 ─────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="eyebrow">04 · 과정안 A — 권장</div>
+  <h2>6시간 실습 과정</h2>
+  <p class="lead" style="margin-top:14px">희망 내용 ①~④ 전체 + ⑤ 대안 흐름 시연</p>
+  <div class="body" style="margin-top:36px">
+    <table class="tt">
+      <tbody>
+        <tr><td>09:30–10:30</td><td class="tag">이론 · 실습</td><td>AI · Claude 기초 — 할 수 있는 것 / 못 하는 것, 질문 잘하는 법 <span class="muted">①</span></td></tr>
+        <tr><td>10:30–11:00</td><td class="tag">이론</td><td>AI 보안 — 넣으면 안 되는 정보, 결과물 검증 습관 <span class="muted">①</span></td></tr>
+        <tr><td>11:00–12:30</td><td class="tag">실습</td><td>메일 · 보고서 · 회의록 작성 (부서별 예시) <span class="muted">②</span></td></tr>
+        <tr class="break"><td>12:30–13:30</td><td></td><td>점심</td></tr>
+        <tr><td>13:30–15:00</td><td class="tag">실습</td><td>엑셀 데이터 정리 · 요약 · 보고서 초안 + 전표 초안 → 업로드 양식 시연 <span class="muted">③ ⑤</span></td></tr>
+        <tr class="break"><td>15:00–15:10</td><td></td><td>휴식</td></tr>
+        <tr><td>15:10–16:10</td><td class="tag">실습</td><td>우리 회사 업무 실습 (사전 설문 기반 가상 자료) <span class="muted">④</span></td></tr>
+        <tr><td>16:10–16:30</td><td class="tag">정리</td><td>부서별 활용 계획 공유 · Q&amp;A</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><div class="src">교육 시간 6시간 (점심 · 휴식 제외) · 시작 시각은 협의</div><div class="pg">05</div></div>
+</section></div>
+
+<!-- 06 B안 4시간 ─────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="eyebrow">05 · 과정안 B</div>
+  <h2>4시간 압축 과정</h2>
+  <p class="lead" style="margin-top:14px">①②③ 중심 · ④ 짧은 실습 · ⑤ 대안 흐름은 설명</p>
+  <div class="body" style="margin-top:36px">
+    <table class="tt">
+      <tbody>
+        <tr><td>13:00–13:50</td><td class="tag">이론 · 실습</td><td>AI · Claude 기초 + 보안 핵심 <span class="muted">①</span></td></tr>
+        <tr><td>13:50–14:50</td><td class="tag">실습</td><td>메일 · 보고서 · 회의록 작성 <span class="muted">②</span></td></tr>
+        <tr class="break"><td>14:50–15:00</td><td></td><td>휴식</td></tr>
+        <tr><td>15:00–16:10</td><td class="tag">실습</td><td>엑셀 데이터 정리 · 보고서 초안 (⑤ 대안 흐름 설명) <span class="muted">③ ⑤</span></td></tr>
+        <tr><td>16:10–16:50</td><td class="tag">실습</td><td>부서별 업무 미니 실습 <span class="muted">④</span></td></tr>
+        <tr><td>16:50–17:00</td><td class="tag">정리</td><td>Q&amp;A</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><div class="src">휴식 포함 4시간 · 오전 09:00–13:00 진행도 가능</div><div class="pg">06</div></div>
+</section></div>
+
+<!-- 07 비용 ──────────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="eyebrow">06 · 비용</div>
+  <h2>교육비 산정</h2>
+  <div class="body" style="margin-top:44px">
+    <div class="formula">
+      교육비 = 강사료 + 보조강사료 × 인원 + 출장비
+      <small>보조강사 인원은 ‘강사 1명당 최대 인원’ · ‘보조강사 배치 기준’에 수강 인원 20명을 적용해 결정 · 부가세 포함 여부 <span class="tbd">[확인 필요]</span></small>
+    </div>
+    <table style="margin-top:44px">
+      <thead><tr><th style="width:420px">항목</th><th>A안 · 6시간</th><th>B안 · 4시간</th></tr></thead>
+      <tbody>
+        <tr><th>강사료</th><td>원데이 <span class="tbd">[확인 필요]</span></td><td>원데이 <span class="tbd">[확인 필요]</span></td></tr>
+        <tr><th>보조강사료</th><td><span class="tbd">[확인 필요]</span> × <span class="tbd">[확인 필요]</span>명</td><td><span class="tbd">[확인 필요]</span> × <span class="tbd">[확인 필요]</span>명</td></tr>
+        <tr><th>출장비</th><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td></tr>
+        <tr><th>합계</th><td><b><span class="tbd">[확인 필요]</span></b></td><td><b><span class="tbd">[확인 필요]</span></b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><div class="src">금액 · 기준: 주식회사 위켄즈 운영정책</div><div class="pg">07</div></div>
+</section></div>
+
+<!-- 08 운영 기준 · 결제 조건 ─────────────── -->
+<div class="frame"><section class="slide">
+  <div class="eyebrow">07 · 운영 기준 · 결제 조건</div>
+  <h2>진행 조건</h2>
+  <div class="body grid2">
+    <div class="card">
+      <h3>인원 기준</h3>
+      <table>
+        <tbody>
+          <tr><th style="width:300px">강사 1명당 최대 인원</th><td><span class="tbd">[확인 필요]</span></td></tr>
+          <tr><th style="width:300px">보조강사 배치 기준</th><td><span class="tbd">[확인 필요]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>결제 조건</h3>
+      <table>
+        <tbody>
+          <tr><th style="width:230px">계약금</th><td><span class="tbd">[확인 필요]</span></td></tr>
+          <tr><th style="width:230px">잔금</th><td><span class="tbd">[확인 필요]</span></td></tr>
+          <tr><th style="width:230px">세금계산서</th><td><span class="tbd">[확인 필요]</span></td></tr>
+          <tr><th style="width:230px">입금 계좌</th><td><span class="tbd">[확인 필요]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><div class="src">조건 · 기준: 주식회사 위켄즈 운영정책</div><div class="pg">08</div></div>
+</section></div>
+
+<!-- 09 강사 소개 ─────────────────────────── -->
+<div class="frame"><section class="slide">
+  <div class="eyebrow">08 · 강사 소개</div>
+  <h2>강사 프로필</h2>
+  <div class="body grid2">
+    <div class="card" style="height:520px; display:flex; align-items:center; justify-content:center;">
+      <span class="tbd" style="font-size:30px">강사 사진 [확인 필요]</span>
+    </div>
+    <div class="card">
+      <h3>주강사 <span class="tbd" style="font-size:22px">[확인 필요]</span></h3>
+      <ul>
+        <li>경력 <span class="tbd">[확인 필요]</span></li>
+        <li>주요 강의 이력 <span class="tbd">[확인 필요]</span></li>
+        <li>보조강사 <span class="tbd">[확인 필요]</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><div class="src">강사 사진은 원본 사진 사용 예정</div><div class="pg">09</div></div>
+</section></div>
+
+<!-- 10 준비사항 · 확인 요청 ─────────────── -->
+<div class="frame"><section class="slide">
+  <div class="eyebrow">09 · 준비사항</div>
+  <h2>교육 전에 함께 정할 것</h2>
+  <div class="body grid2">
+    <div class="card">
+      <h3>교육장 · 계정</h3>
+      <ul>
+        <li>희망 날짜 · 시작 시각, A안 / B안 결정</li>
+        <li>교육장 위치 · 수강생 PC 지급 여부 · 와이파이 · 화면</li>
+        <li>수강생 Claude 계정 준비 방식 (회사 준비 / 개인)</li>
+        <li>사내 AI 사용 규정 · 보안 지침 공유</li>
+        <li>엑셀 버전 · 사내 파일 반출 제한</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>맞춤 실습 · 운영</h3>
+      <ul>
+        <li>부서별 인원 구성 · AI 사용 경험 수준</li>
+        <li>사전 설문 (부서별 반복 업무 3가지) 회신 일정</li>
+        <li>ERP 종류 · 일괄 업로드(엑셀) 기능 여부 · 기대 수준</li>
+        <li>예산 범위</li>
+        <li>수료증 · 만족도 조사 · 결과 보고서 · 촬영 여부</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><div class="src">회신 주시면 일정 · 맞춤 실습안 · 최종 견적을 확정해 드립니다.</div><div class="pg">10</div></div>
+</section></div>
+
+<!-- 11 마무리 ────────────────────────────── -->
+<div class="frame"><section class="slide closing">
+  <div class="photo" style="background-image:url('assets/ai_closing.jpg')"></div>
+  <div class="panel">
+    <img src="asset/logo_weekends_black.png" alt="Weekends" style="height:40px">
+    <h1 style="margin-top:56px; font-size:84px">감사합니다</h1>
+    <div class="rule"></div>
+    <div class="contact">
+      <div><b>회사</b>주식회사 위켄즈 (Weekends Inc.)</div>
+      <div><b>대표</b>양충원</div>
+      <div><b>등록번호</b>736-86-02493</div>
+      <div><b>주소</b>서울 성동구 연무장길 76, 성수AK밸리 903, 904호</div>
+      <div><b>전화</b>070-7672-0701</div>
+      <div><b>메일</b>info@weekends.co.kr</div>
+    </div>
+  </div>
+</section></div>
+
+</main>
+<script>
+  // 화면에서만: 슬라이드를 창 너비에 맞춰 축소 (인쇄 시에는 원래 크기)
+  function fit() {
+    const s = Math.min(1, (window.innerWidth - 64) / 1920);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', () => document.documentElement.style.setProperty('--s', 1));
+  window.addEventListener('afterprint', fit);
+  fit();
+</script>
+</body>
+</html>
